@@ -1,0 +1,30 @@
+cat << 'EOF' > .gitignore
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Archives & OS/Editor files
+*.zip
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+EOF
+
+cat << 'EOF' > server_bd/.gitignore
+node_modules/
+.env
+EOF
