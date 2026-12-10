@@ -417,3 +417,8 @@ body {
 .product-card-detail:hover {
   transform: none;
 }
+
+.product-card.card-low-stock {
+  background-color: #ffc7c7;
+  border-color: #f0a8a8;
+}
