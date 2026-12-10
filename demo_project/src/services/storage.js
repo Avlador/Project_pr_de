@@ -1,22 +1,50 @@
+const USER_STORAGE_KEY = 'demo_project_current_user';
 
-export function localStor(key, fallback){
+export function getStoredUser() {
+  try {
+    const raw = localStorage.getItem(USER_STORAGE_KEY);
+    if (!raw) return null;
 
-        try {
-            const saved = localStorage.getItem(key);
-            if (saved) {
-                return JSON.parse(saved);
-             } 
-               else{
-                  return fallback
-              }
-        } catch {
-          return fallback
-    // Если данные в localStorage повреждены — используем стартовый mockData.json
-    }    
+    const parsed = JSON.parse(raw);
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      !parsed.id ||
+      !parsed.login ||
+      !parsed.role
+    ) {
+      localStorage.removeItem(USER_STORAGE_KEY);
+      return null;
+    }
+
+    return {
+      id: parsed.id,
+      login: parsed.login,
+      fullName: parsed.fullName || parsed.login,
+      role: parsed.role,
+    };
+  } catch {
+    localStorage.removeItem(USER_STORAGE_KEY);
+    return null;
+  }
 }
 
-export function saveStore(key, value){
-  const json = JSON.stringify(value)
-  localStorage.setItem(key, json)
+export function saveStoredUser(user) {
+  if (!user) {
+    clearStoredUser();
+    return;
+  }
 
+  const payload = {
+    id: user.id,
+    login: user.login,
+    fullName: user.fullName || user.login,
+    role: user.role,
+  };
+
+  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(payload));
+}
+
+export function clearStoredUser() {
+  localStorage.removeItem(USER_STORAGE_KEY);
 }
