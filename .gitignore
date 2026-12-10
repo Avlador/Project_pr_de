@@ -1,0 +1,20 @@
+cat << 'EOF' > .gitignore
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+dist-ssr/
+logs/
+*.log
+*.zip
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+EOF
+
+cat << 'EOF' > server_bd/.gitignore
+node_modules/
+.env
+EOF
